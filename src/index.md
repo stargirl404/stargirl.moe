@@ -1,7 +1,14 @@
 ---
-title: stargirl.moe
+title: Home
+layout: layouts/base.njk
 ---
 
 # stargirl.moe
 
-Hello, Stars!
+## Posts recentes
+
+<ul>
+{% for post in collections.posts | reverse %}
+  <li><a href="{{ post.url }}">{{ post.data.title }}</a></li>
+{% endfor %}
+</ul>
