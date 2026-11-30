@@ -1,36 +1,338 @@
+@layer base, utils, components;
+
+@import "/assets/webtui/full.css";
+@import "/assets/webtui-catppuccin/index.css";
+
 :root {
-  color-scheme: dark;
-  --bg: #11111b;
-  --fg: #cdd6f4;
-  --accent: #cba6f7;
+  --primary-bg-1: #181825;
+  --primary-accent-1: #cba6f7;
+
 }
 
 body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: system-ui, sans-serif;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-  line-height: 1.6;
-}
-
-a {
-  color: var(--accent);
-}
-
-header nav {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
   display: flex;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid #313244;
-  padding-bottom: 1rem;
+  flex-direction: column;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
-footer {
-  margin-top: 4rem;
-  border-top: 1px solid #313244;
-  padding-top: 1rem;
-  font-size: 0.875rem;
-  opacity: 0.7;
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85lh 3ch;
+  background-color: var(--primary-bg-1);
+  border-bottom: 1px dashed var(--background2);
+}
+
+.brand {
+  font-weight: bold;
+  color: var(--foreground0);
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+.brand-hash {
+  color: var(--primary-accent-1);
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5ch;
+  flex-wrap: wrap;
+  font-size: 1.15rem;
+}
+
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
+  text-decoration: none;
+  color: var(--foreground1);
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  color: var(--foreground0);
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+.nav-icon {
+  color: var(--primary-accent-1);;
+}
+
+.nav-sep {
+  color: var(--foreground2);
+  user-select: none;
+}
+
+.page-container {
+  flex: 1;
+  width: 100%;
+  max-width: 120ch;
+  margin: 0 auto;
+  padding: 2lh 2ch;
+}
+
+.hero-ascii {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2lh;
+  padding-bottom: 1.5lh;
+  border-bottom: 1px dashed var(--background2);
+}
+
+.ascii-banner {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  line-height: 1.1;
+  font-size: clamp(0.55rem, 1.4vw, 0.95rem);
+  color: var(--primary-accent-1);;
+  overflow-x: auto;
+}
+
+.ascii-suffix {
+  color: var(--primary-accent-1);;
+}
+
+.content-grid {
+  display: grid;
+  gap: 1lh 2ch;
+  grid-template-columns: 1fr 30ch;
+  align-items: start;
+}
+
+
+.main-section {
+  padding: 1lh 2ch;
+  margin: 0.5lh 0ch;
+  background-color: var(--primary-bg-1); 
+  --box-border-color: var(--background2);
+  border: 1px solid var(--background2) 
+}
+
+.right-sidebar {
+  padding: 1lh 2ch;
+  background-color: var(--primary-bg-1); 
+  --box-border-color: var(--background2);
+  border: 1px solid var(--background2) 
+}
+
+.sidebar-section:not(:last-child) {
+  margin-bottom: 1.5lh;
+}
+
+.sidebar-section h3 span {
+  color: var(--foreground0);
+  font-weight: normal;
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: 0.85lh 3ch;
+  text-align: center;
+  background-color: var(--primary-bg-1);
+  border-top: 1px dashed var(--background2);
+  color: var(--foreground2);
+}
+
+.colored-quote {
+    --blockquote-indent-color: var(--primary-accent-1);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.page-narrow {
+  max-width: 85ch;
+}
+
+.page-header {
+  margin-bottom: 1.5lh;
+  padding-bottom: 1lh;
+  border-bottom: 1px dashed var(--background2);
+}
+
+.page-header h1 {
+  margin: 0 0 0.25lh 0;
+  color: #cba6f7;
+  font-size: 1.25rem;
+}
+
+.page-description {
+  margin: 0;
+  color: var(--foreground2);
+}
+
+.page-back {
+  margin-top: 2lh;
+  padding-top: 1lh;
+  border-top: 1px dashed var(--background2);
+}
+
+.page-back a {
+  color: var(--foreground2);
+  text-decoration: none;
+}
+
+.page-back a:hover {
+  color: var(--foreground0);
+  text-decoration: underline;
+}
+
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 1ch; 
+  scrollbar-width: thin;
+  scrollbar-color: var(--background2) transparent;
+}
+
+.page-header {
+  margin-bottom: 1.5lh;
+  padding-bottom: 1lh;
+  border-bottom: 1px dashed var(--background2);
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2ch;
+  flex-wrap: wrap;
+  margin-bottom: 0.5lh;
+}
+
+.post-header h2 {
+  margin: 0;
+}
+
+.post-header h2 a, 
+.post-header h2 a:visited {
+  text-decoration: none;
+  color: var(--red)
+}
+
+.post-header h2 a:hover {
+  text-decoration: underline;
+}
+
+.post-date {
+  color: var(--foreground2);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.post-excerpt {
+  color: var(--foreground1);
+  margin: 0.5lh 0 1lh;
+}
+
+.post-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+.post-footer a,
+.post-footer a:visited {
+  text-decoration: none;
+  color: #fab387; 
+  font-weight: bold;
+  font-size: 1em;
+  padding: 0.25lh 1ch;
+  border: 1px solid var(--background2);
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.post-footer a:hover {
+  background-color: #fab387;
+  color: #11111b;
+  border-color: #fab387;
+}
+
+.post-content h2,
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  margin-top: 1.5lh;
+  margin-bottom: 0.5lh;
+}
+.post-content h1 {
+  margin-bottom: 1lh;
+}
+
+
+.post-content p,
+.post-content ul,
+.post-content ol,
+.post-content pre,
+.post-content blockquote {
+  margin-bottom: 1lh;
+}
+
+.post-content > :last-child {
+  margin-bottom: 0;
+}
+
+.post-content {
+  max-height: 58vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--background2) transparent;
+}
+
+.home-posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1lh;
+  margin: 1lh 0;
+}
+
+.post-subcard {
+  background-color: #11111b; 
+  border: 1px solid var(--background2);
+  padding: 0.75lh 1.5ch;
+}
+
+.post-subcard .post-excerpt {
+  margin: 0.4lh 0 0.6lh;
+  font-size: 0.95em;
+}
+
+.all-posts-link {
+  margin-top: 1lh;
+}
+
+.all-posts-link a,
+.all-posts-link a:visited {
+  color: #fab387;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.all-posts-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .site-header {
+    flex-direction: column;
+    gap: 0.5lh;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.main-section-h1{
+    margin-bottom: 0.5lh;;
 }

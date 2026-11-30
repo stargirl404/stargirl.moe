@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+---
+
+<div class="page-container page-narrow">
+  <header class="page-header">
+    <h1>/{{ heading or (title | lower) }}</h1>
+    {% if description %}
+      <p class="page-description">{{ description }}</p>
+    {% endif %}
+  </header>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <div class="page-back">
+    <a href="/">&lt;- back to ~/</a>
+  </div>
+</div>

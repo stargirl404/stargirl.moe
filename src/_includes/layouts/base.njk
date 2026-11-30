@@ -1,25 +1,45 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-webtui-theme="catppuccin-mocha">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% if title %}{{ title }} | {% endif %}stargirl.moe</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-  <header>
-    <nav>
-      <a href="/">stargirl.moe</a>
-      <a href="/posts/">posts</a>
+
+  <header class="site-header">
+    <a href="/" class="brand">&lt;/<span class="brand-hash">#</span>&gt;Stargirl404</a>
+
+    <nav aria-label="Navegação principal">
+      <a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>
+        <span class="nav-icon">⌂</span> Home
+      </a>
+      <span class="nav-sep">|</span>
+      <a href="/posts/" {% if "/posts/" in page.url %}aria-current="page"{% endif %}>
+        <span class="nav-icon">✎</span> Posts
+      </a>
+      <span class="nav-sep">|</span>
+      <a href="/projects/" {% if "/projects/" in page.url %}aria-current="page"{% endif %}>
+        <span class="nav-icon">⚒</span> Projects
+      </a>
+      <span class="nav-sep">|</span>
+      <a href="/keys/" {% if "/keys/" in page.url %}aria-current="page"{% endif %}>
+        <span class="nav-icon">⚷</span> Keys
+      </a>
+        <span class="nav-sep">|</span>
+      <a href="/about-me/" {% if page.url == "/about-me/" %}aria-current="page"{% endif %}>
+        <span class="nav-icon">✦</span> About Me
+      </a>
     </nav>
   </header>
 
-  <main>
-    {{ content | safe }}
-  </main>
+  {{ content | safe }}
 
-  <footer>
-    <p>stargirl.moe</p>
+  <footer class="site-footer">
+    <p>there's a stargirl waiting in the sky</p>
   </footer>
+
 </body>
 </html>

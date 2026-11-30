@@ -1,0 +1,76 @@
+---
+title: Home
+layout: layouts/base.njk
+---
+
+<div class="page-container">
+    <div class="hero-ascii">
+<pre class="ascii-banner" role="img" aria-label="Stargirl.moe">
+   _____ _                   _      _ 
+  / ____| |                 (_)    | |
+ | (___ | |_ __ _ _ __ __ _  _ _ __| |
+  \___ \| __/ _` | '__/ _` || | '__| |
+  ____) | || (_| | | | (_| || | |  | |
+ |_____/ \__\__,_|_|  \__, ||_|_|  |_|<span class="ascii-suffix">.moe</span>
+                       __/ |          
+                      |___/           
+</pre>
+</div>
+
+<div class="content-grid">
+  <main>
+    <blockquote class="colored-quote">"and the universe said I love you because you are love" </blockquote>
+    <div class="main-section">
+      
+        <h1 class="main-section-h1"> ## Hello, Stars!</h1>
+        <p>Welcome to <code>stargirl.moe</code>, a blog where I talk about my life, my current projects and interests. If you like programming, stargazing, model kits and homelabbing, give it a shot! :)</p>
+    </div>
+
+    <div class="main-section">
+      <h1 class="main-section-h1">## Last posts</h1>
+      <p> Here a few of my last posts, feel free to take a peek:</p>
+      {% if collections.posts and collections.posts.length > 0 %}
+        <div class="home-posts-list">
+          {% for post in collections.posts | reverse %}
+            {% if loop.index0 < 3 %}
+              <article class="post-subcard">
+                <div class="post-header">
+                  <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+                  <time class="post-date" datetime="{{ post.date | isoDate }}">
+                    {{ post.date | isoDate }}
+                  </time>
+                </div>
+
+                <p class="post-excerpt">
+                  {{ post.data.description or (post.templateContent | striptags | truncate(100)) }}
+                </p>
+
+                <div class="post-footer">
+                  <a href="{{ post.url }}">&gt; read more</a>
+                </div>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="all-posts-link">
+          <a href="/posts/">&gt; View all posts</a>
+        </div>
+      {% else %}
+        <p>Oh my, it seems like nothing was posted yet... what a shame....</p>
+      {% endif %}
+    </div>
+  </main>
+
+  <aside class="right-sidebar">
+    <section class="sidebar-section">
+      <h2>## currently</h2>
+      <h3>&gt; playing: <span> Project Zomboid</span><h3>
+      <h3>&gt; reading: <span> So I'm a Spider, So What? </span><h3></h3>
+      <h3>&gt; listening: <span> BIRDBRAIN - Jamie Paige </span><h3></h3>
+      <h3>&gt; watching: <span> South Park </span><h3></h3>
+    </section>
+
+  </aside>
+</div>
+</div>
