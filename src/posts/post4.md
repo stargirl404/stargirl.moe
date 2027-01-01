@@ -8,7 +8,7 @@ Today marks the start of a very important year on my life. This year is the year
 
 Let's begin!!
 
-** My Goals for 2027: **
+**My Goals for 2027:**
 1. Take the english proficiency test and pass
 2. Apply and be selected for the exchange program at my uni
 2. Be able to go out dressed up and with makeup for the first time
