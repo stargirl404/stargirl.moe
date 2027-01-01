@@ -331,6 +331,14 @@ body {
   .content-grid {
     grid-template-columns: 1fr;
   }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-avatar {
+    max-width: 200px;
+    margin-inline: auto;
+  }
 }
 
 .main-section-h1{
@@ -341,4 +349,226 @@ img {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 28ch 1fr;
+  gap: 1.5lh 2ch;
+  align-items: start;
+}
+
+.about-sidebar {
+  background-color: var(--primary-bg-1);
+  border: 1px solid var(--background2);
+  padding: 1lh 2ch;
+}
+
+.about-avatar {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--background2);
+  overflow: hidden;
+  margin-bottom: 0.75lh;
+  background-color: #11111b;
+}
+
+.about-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-identity {
+  text-align: center;
+  padding-bottom: 0.75lh;
+  margin-bottom: 0.75lh;
+  border-bottom: 1px dashed var(--background2);
+}
+
+.about-nick {
+  margin: 0;
+  color: var(--primary-accent-1);
+  font-size: 1.2rem;
+}
+
+.about-pronouns {
+  margin: 0.2lh 0 0;
+  color: var(--foreground2);
+  font-size: 0.9em;
+}
+
+.about-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4lh;
+  font-size: 0.95em;
+}
+
+.meta-key {
+  color: #fab387;
+  font-weight: bold;
+}
+
+.about-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1lh;
+}
+
+.about-section {
+  margin: 0;
+}
+
+.about-section h2 {
+  margin: 0 0 0.6lh 0;
+  color: var(--red);
+}
+
+.about-section p,
+.about-section ul {
+  margin: 0 0 0.6lh 0;
+}
+
+.about-section > :last-child {
+  margin-bottom: 0;
+}
+
+.about-meta li::before {
+  content: none;
+}
+
+.about-socials {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75ch;
+  margin-top: 1lh;
+  padding-top: 0.75lh;
+  border-top: 1px dashed var(--background2);
+}
+
+.about-socials a,
+.about-socials a:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6ch;
+  padding: 0.35lh 0.75ch;
+  border: 1px solid var(--background2);
+  background-color: #11111b;
+  color: var(--foreground1);
+  text-decoration: none;
+  font-size: 0.9em;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.about-socials a svg {
+  color: var(--primary-accent-1);
+  flex-shrink: 0;
+}
+
+.about-socials a:hover {
+  border-color: var(--primary-accent-1);
+  background-color: var(--primary-accent-1);
+  color: #11111b;
+}
+
+.about-socials a:hover svg {
+  color: #11111b;
+}
+
+.about-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5ch;
+  margin-top: 0.4lh;
+}
+
+.pronoun-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
+  padding: 0.15lh 1ch;
+  font-size: 0.85em;
+  color: var(--foreground1);
+  background-color: #11111b;
+  border: 1px solid var(--background2);
+  border-left: 3px solid #f5c2e7;
+  border-right: 3px solid #89dceb;
+}
+
+.keys-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1lh;
+}
+
+.key-card {
+  margin: 0;
+}
+
+.key-card h2 {
+  margin: 0 0 0.4lh 0;
+  color: var(--red);
+}
+
+.key-note {
+  margin: 0 0 0.75lh 0;
+  color: var(--foreground2);
+  font-size: 0.95em;
+}
+
+.key-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75lh 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3lh;
+}
+
+.key-meta li::before {
+  content: none;
+}
+
+.key-code {
+  background-color: #11111b;
+  border: 1px solid var(--background2);
+  padding: 0.6lh 1.5ch;
+  margin: 0 0 0.75lh 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--background2) transparent;
+}
+
+.key-card > :last-child {
+  margin-bottom: 0;
+}
+
+.key-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.key-actions a,
+.key-actions a:visited {
+  text-decoration: none;
+  color: #fab387;
+  font-weight: bold;
+  font-size: 0.95em;
+  padding: 0.2lh 1ch;
+  border: 1px solid var(--background2);
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.key-actions a:hover {
+  background-color: #fab387;
+  color: #11111b;
+  border-color: #fab387;
 }

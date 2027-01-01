@@ -1,4 +1,35 @@
 ---
-title: Keys
-layout: layouts/base.njk
+title: Keys (WIP)
+heading: keys
+description: Public cryptographic keys for verification and encrypted communication. (WORK IN PROGRESS)
+layout: layouts/page.njk
 ---
+
+<div class="keys-list">
+  <section class="main-section key-card">
+    <h2>## pgp / gpg</h2>
+    <p class="key-note">For encrypted emails and verifying signed commits or files.</p>
+
+    <ul class="key-meta">
+      <li><span class="meta-key">&gt; fingerprint:</span> <code>0000 0000 0000 0000 0000  0000 0000 0000 0000 0000</code></li>
+      <li><span class="meta-key">&gt; expires:</span> [YYYY-MM-DD]</li>
+    </ul>
+
+    <pre class="key-code"><code>curl -sL https://stargirl.moe/assets/keys/pgp.asc | gpg --import</code></pre>
+
+    <div class="key-actions">
+      <a href="/assets/keys/pgp.asc">&gt; download pgp.asc</a>
+    </div>
+  </section>
+
+  <section class="main-section key-card">
+    <h2>## ssh</h2>
+    <p class="key-note">Public SSH key (ed25519) for git signing and remote access.</p>
+
+    <pre class="key-code"><code>ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI[...PLACEHOLDER...] stargirl@stargirl.moe</code></pre>
+
+    <div class="key-actions">
+      <a href="/assets/keys/id_ed25519.pub">&gt; download .pub</a>
+    </div>
+  </section>
+</div>
