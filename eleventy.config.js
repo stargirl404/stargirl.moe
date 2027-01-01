@@ -1,5 +1,6 @@
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.addShortcode("buildVersion", () => `${Date.now()}`);
   eleventyConfig.addPassthroughCopy({
     "node_modules/@webtui/css/dist": "assets/webtui",
   });
